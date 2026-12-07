@@ -49,7 +49,7 @@ a{color:inherit}
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.png" alt="">Crave</a>
     <nav class="links" aria-label="Main">
-      <a href="#results">Results</a><a href="#how">How it works</a><a href="#services">Services</a><a href="#faq">FAQ</a>
+      <a href="#results">Results</a><a href="#how">How it works</a><a href="#services">Services</a><a href="#content">Hands-off content</a><a href="#faq">FAQ</a>
       <a class="btn" href="#contact">Free Health Check</a>
     </nav>
   </div>
@@ -82,10 +82,10 @@ a{color:inherit}
     <div>
       <span class="tag">For restaurants and events venues in Bicol</span>
       <h1>More bookings, <span>not just likes.</span></h1>
-      <p class="lead">We're the marketing team behind your venue: Meta ads, content and fast follow-ups that turn "hm po?" inquiries into confirmed bookings. Lean team, powered by our own AI system, so you pay for results, not agency overhead.</p>
+      <p class="lead">We're the marketing team behind your business: Meta ads, content and fast follow-ups that turn "hm po?" inquiries into confirmed bookings. You run the kitchen and the guests. We run the marketing, and you approve in a few minutes a month.</p>
       <div class="ctas">
         <a class="btn" href="#contact">Book a free Bookings Health Check</a>
-        <a class="btn ghost" href="#results">See the results</a>
+        <a class="btn ghost" href="#content">Hands-off content: join the waitlist</a>
       </div>
     </div>
     <div class="cal" aria-label="Illustration: a December calendar with many booked dates">
@@ -155,6 +155,78 @@ a{color:inherit}
   </div>
 </section>
 
+
+<style>
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.side-box{border-radius:20px;padding:26px;border:1px solid var(--line);background:var(--card)}
+.side-box.ours{background:var(--blk);color:#fff;border-color:var(--blk)}
+.side-box h3{font-size:22px;margin-bottom:6px}
+.side-box .big{font:800 clamp(30px,4vw,40px)/1 Poppins,sans-serif;color:var(--or);margin:10px 0 14px;display:block}
+.side-box ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.side-box.ours li{color:#e9e2d8}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band" id="time">
+  <div class="wrap">
+    <h2>Your time goes back to your business.</h2>
+    <p class="lead" style="margin-top:12px">Marketing shouldn't mean weekly meetings and late-night caption writing. Here's the split.</p>
+    <div class="split">
+      <div class="side-box">
+        <h3>Your part</h3>
+        <span class="big">About 30 minutes a month</span>
+        <ul>
+          <li>Approve the month's posts in one go, right from your phone</li>
+          <li>One 15-minute check-in call a month</li>
+          <li>Send us new photos, promos or menu changes when you have them</li>
+          <li>Read your monthly report</li>
+        </ul>
+      </div>
+      <div class="side-box ours">
+        <h3>Our part</h3>
+        <span class="big">Everything else</span>
+        <ul>
+          <li>Monthly content calendar planned around holidays, sweldo days and your promos</li>
+          <li>Designs, carousels and captions in your brand's voice</li>
+          <li>Scheduling and posting</li>
+          <li>Meta ads, reply scripts and follow-ups</li>
+          <li>Tracking what works and fixing what doesn't</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ce{background:var(--blk);color:#fff}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:34px 0 30px;counter-reset:f}
+.fl{background:#232120;border:1px solid #333;border-radius:18px;padding:18px;position:relative}
+.fl b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or);font:800 16px Poppins,sans-serif;margin-bottom:10px}
+.fl h3{font-size:17px;margin-bottom:6px}.fl p{color:#cfc6ba;font-size:15px}
+.fl.you{border-color:var(--or)}
+.ce .note{color:#a89f93}
+.ce-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#232120;border-radius:20px;padding:22px 24px}
+.ce-cta p{flex:1 1 320px;color:#e9e2d8}
+@media(max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+</style>
+<section class="ce band" id="content">
+  <div class="wrap">
+    <h2>Hands-off content, powered by our own AI system</h2>
+    <p class="lead" style="margin-top:12px;color:#cfc6ba">A full month of posts, planned and made for you. AI does the heavy lifting, a real person checks every post, and you only step in to approve.</p>
+    <div class="flow">
+      <div class="fl"><b>1</b><h3>We learn your business</h3><p>Menu, prices, promos, hours, photos and the way you talk to customers.</p></div>
+      <div class="fl"><b>2</b><h3>AI plans the month</h3><p>A content calendar built around holidays, paydays, the weather and your promos.</p></div>
+      <div class="fl"><b>3</b><h3>AI drafts, we check</h3><p>Designs and Taglish captions drafted by our system, then checked by a person for prices, dates and tone.</p></div>
+      <div class="fl you"><b>4</b><h3>You approve</h3><p>The whole month in one go, from your phone. Change anything you want.</p></div>
+      <div class="fl"><b>5</b><h3>We post and report</h3><p>Posted on schedule. At month end you see what worked and what's next.</p></div>
+    </div>
+    <div class="ce-cta">
+      <p><strong>Opening soon for restaurants, cafés and venues in Bicol.</strong> Join the waitlist free. The first 5 businesses get a founding member price.</p>
+      <a class="btn" href="https://form.jotform.com/263398712424058">Join the waitlist</a>
+    </div>
+  </div>
+</section>
+
 <style>
 .svc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:36px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
@@ -186,7 +258,7 @@ a{color:inherit}
         </ul>
       </div>
       <div class="side">
-        <div class="card"><span class="label">For restaurants and cafés</span><h3>Content package</h3><p style="color:var(--soft)">Monthly posts, captions and a content calendar in your brand's voice, Taglish and local. Holidays, sweldo days and fiestas already planned in.</p></div>
+        <div class="card"><span class="label">Waitlist open</span><h3>Hands-off content package</h3><p style="color:var(--soft)">Monthly posts, captions and a content calendar in your brand's voice, Taglish and local, made with our AI system and checked by a person. <a href="#content" style="color:var(--or);font-weight:600">How it works</a></p></div>
         <div class="card"><span class="label">One-time setup</span><h3>Loyverse POS setup</h3><p style="color:var(--soft)">Menu import, tickets, printers and staff training, so your counter runs smoothly from day one.</p></div>
       </div>
     </div>
@@ -236,9 +308,11 @@ details p{padding:0 0 16px;color:var(--soft)}
     <h2>Questions owners ask us</h2>
     <div class="faq">
       <details><summary>Do you use AI?</summary><p>Yes, openly. Our own AI system drafts creatives, captions and reports, and every piece is checked by a person before it reaches you or your customers. It's why a lean team can give you the output of a bigger one.</p></details>
+      <details><summary>How much of my time will this take?</summary><p>About 30 minutes a month: approve your posts in one go, one 15-minute check-in call, and a quick look at your report. Send us photos or promo changes whenever you have them.</p></details>
       <details><summary>Is the ad budget included in your fee?</summary><p>No. The ad budget is paid separately and upfront, straight to the ads, so you always know exactly how much went to Meta and what it brought back.</p></details>
       <details><summary>What do I get from the free Health Check?</summary><p>A 30-minute call and a short report on where your bookings are leaking: your page, your ads and how fast inquiries get answered. No obligation.</p></details>
       <details><summary>Do you only work with events venues?</summary><p>Venues are our focus, but we also work with restaurants, cafés and bars, mostly with the content package, POS setup and loyalty program.</p></details>
+      <details><summary>Is the waitlist free?</summary><p>Yes. Joining is free and doesn't commit you to anything. The service itself is a paid monthly plan, and the first 5 businesses get a founding member price.</p></details>
       <details><summary>Where are you based?</summary><p>Daet, Camarines Norte. We work with F&amp;B businesses across Bicol.</p></details>
     </div>
   </div>

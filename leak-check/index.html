@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookings Leak Check: find your leaks in 60 seconds | Crave Marketing Agency</title>
+<meta name="description" content="Six quick questions for restaurants, bars and event venues. See where your event inquiries go cold, get a Leak Score and one free fix you can use today.">
+<link rel="canonical" href="https://cravemarketingagency.com/leak-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bookings Leak Check: where do your event bookings leak?">
+<meta property="og:description" content="Six questions, 60 seconds. Get your Leak Score and a free fix for your venue.">
+<meta property="og:url" content="https://cravemarketingagency.com/leak-check/">
+<meta property="og:image" content="https://cravemarketingagency.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, direct, a little playful; one job: finish the check, then book the call
+   IDEA: a quick self-check, one big question per screen, tap to answer
+   COLOUR and TYPE: Crave orange #E8651A, black #1A1A1A, cream; Poppins 800 + Inter */
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141312);--ink:light-dark(#1A1A1A,#F4EEE4);--soft:light-dark(#5b544c,#b9b0a4);--card:light-dark(#fff,#1f1d1b);--line:light-dark(#eadfce,#2e2a26);--or:#E8651A;--blk:#1A1A1A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;width:100%}
+.nav{background:var(--blk);color:#fff}
+.nav .wrap{max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Poppins,sans-serif}
+.brand img{width:40px}
+.nav a.back{color:#e9e2d8;text-decoration:none;font-weight:500}
+main{flex:1;padding:clamp(28px,6vw,64px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border-radius:999px;background:var(--or);color:#fff;font:600 17px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:focus-visible,a:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb27a;outline-offset:3px}
+.tag{display:inline-block;margin-bottom:14px;padding:6px 12px;border-radius:999px;background:light-dark(#fde7d8,#2a2421);color:light-dark(#b2470c,#ffb27a);font-weight:600;font-size:14px}
+.screen{display:none}.screen.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.intro h1{font-size:clamp(34px,6vw,54px);font-weight:800}
+.intro h1 span{color:var(--or)}
+.intro .lead{font-size:18px;color:var(--soft);margin:16px 0 26px;max-width:54ch}
+.meta{margin-top:14px;color:var(--soft);font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .3s}
+.qnum{color:var(--or);font-weight:600;font-size:14px;margin-bottom:8px}
+.q h2{font-size:clamp(24px,4.4vw,34px);font-weight:800;margin-bottom:8px}
+.q .hint{color:var(--soft);margin-bottom:22px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:60px;padding:14px 18px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--ink);font:500 17px Inter,sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--or)}
+.opt kbd{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--line);font:600 14px Inter,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.backq{background:none;border:0;color:var(--soft);font:500 15px Inter,sans-serif;cursor:pointer;padding:8px 0}
+.money{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px}
+.money select,.money input{min-height:60px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 18px Inter,sans-serif;padding:0 14px}
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:var(--blk);color:#fff;border-radius:24px;padding:24px}
+.ring{--v:0;flex:none;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--or) calc(var(--v)*1%),#3a3330 0)}
+.ring span{display:grid;place-items:center;width:94px;height:94px;border-radius:50%;background:var(--blk);font:800 34px Poppins,sans-serif}
+.score h2{font-size:clamp(22px,4vw,30px);font-weight:800}
+.score p{color:#cfc6ba;margin-top:6px}
+.risk{margin:20px 0;padding:18px 20px;border-radius:18px;border:2px solid var(--or);background:var(--card)}
+.risk b{font:800 26px Poppins,sans-serif;color:var(--or);display:block}
+.risk small{display:block;color:var(--soft);margin-top:6px;font-size:13px}
+.leaks{display:grid;gap:12px;margin:8px 0 24px}
+.leak{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.leak h3{font-size:18px;margin-bottom:4px}
+.leak p{color:var(--soft)}
+.leak .fix{margin-top:8px;color:var(--ink)}
+.leak .fix b{color:var(--or)}
+.cta{background:var(--or);color:#fff;border-radius:24px;padding:24px}
+.cta h2{font-size:clamp(22px,4vw,30px);font-weight:800}
+.cta p{color:#fff3ea;margin:8px 0 18px}
+.cta .btn{background:var(--blk)}
+.cta .row{margin-top:0}
+.cta .alt{color:#fff;font-weight:600}
+footer{background:var(--blk);color:#a89f93;padding:20px max(5vw,18px);font-size:14px}
+footer .wrap{max-width:1180px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/mark.png" alt="">Crave</a>
+  <a class="back" href="/">See our results</a>
+</div></header>
+
+<main><div class="wrap">
+
+  <section class="screen intro on" id="s-intro">
+    <span class="tag">For restaurants, bars and event venues</span>
+    <h1>Where do your event bookings <span>leak?</span></h1>
+    <p class="lead">Six quick questions. In 60 seconds you get your Leak Score, the leaks costing you bookings, and one free fix you can use today.</p>
+    <button class="btn" id="start" type="button">Start the check</button>
+    <p class="meta">No sign-up. Your answers stay on your phone unless you choose to send them to us.</p>
+  </section>
+
+  <section class="screen q" id="s-q" aria-live="polite">
+    <div class="bar"><i id="prog"></i></div>
+    <p class="qnum" id="qnum"></p>
+    <h2 id="qtitle"></h2>
+    <p class="hint" id="qhint"></p>
+    <div class="opts" id="opts"></div>
+    <div class="row"><button class="backq" id="back" type="button">← Back</button></div>
+  </section>
+
+  <section class="screen q" id="s-money">
+    <div class="bar"><i style="width:92%"></i></div>
+    <p class="qnum">Question 6 of 6</p>
+    <h2>What's one private event or group booking worth to you?</h2>
+    <p class="hint">A rough average is fine. We use it to show what the leaks could be costing you.</p>
+    <div class="money">
+      <select id="cur" aria-label="Currency">
+        <option value="HKD">HK$</option><option value="PHP">₱</option><option value="USD">US$</option><option value="GBP">£</option><option value="AED">AED</option>
+      </select>
+      <input id="val" type="number" inputmode="numeric" min="0" placeholder="e.g. 15000" aria-label="Average value of one event">
+    </div>
+    <div class="row">
+      <button class="btn" id="finish" type="button">See my Leak Score</button>
+      <button class="backq" id="skip" type="button">Skip this one</button>
+    </div>
+    <div class="row"><button class="backq" id="back2" type="button">← Back</button></div>
+  </section>
+
+  <section class="screen" id="s-result">
+    <div class="score">
+      <div class="ring" id="ring"><span id="scoreN">0</span></div>
+      <div><h2 id="verdict"></h2><p id="verdictSub"></p></div>
+    </div>
+    <div class="risk" id="risk"></div>
+    <h2 style="font-size:24px;font-weight:800;margin:8px 0 12px">Your leaks, biggest first</h2>
+    <div class="leaks" id="leaks"></div>
+    <div class="cta">
+      <h2>Want us to look at the real numbers?</h2>
+      <p>Book a free 30-minute Bookings Health Check. We check your ads and how inquiries are handled, then send a one-page report. We only take 5 a month.</p>
+      <div class="row">
+        <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send my score on WhatsApp</a>
+        <a class="alt" id="mail" href="#">or email us</a>
+      </div>
+    </div>
+    <div class="row"><button class="backq" id="again" type="button">↺ Take the check again</button></div>
+  </section>
+
+</div></main>
+
+<footer><div class="wrap"><span>Crave Marketing Agency · Bookings, not likes.</span><a href="/" style="color:#fff">cravemarketingagency.com</a></div></footer>
+
+<script>
+(() => {
+  const WA = '639914057883', MAIL = 'hello@cravemarketingagency.com';
+  // Each option: label, points lost (out of 100 overall), share of inquiries going cold it adds
+  const Q = [
+    {id:'vol', t:'How many event or group inquiries do you get a month?', h:'Messages, calls, forms, DMs: all of them.',
+     o:[['Under 10',0,0,6],['10 to 30',0,0,20],['30 to 100',0,0,60],['Over 100',0,0,120]]},
+    {id:'speed', t:'How fast does a new inquiry usually get its first reply?', h:'Be honest. Nobody sees this but you.',
+     o:[['Within 15 minutes',0,0],['Within 1 to 2 hours',8,.08],['Same day',16,.15],['Next day or later',25,.25]]},
+    {id:'after', t:'Can someone reply after 9pm and on weekends?', h:'That is when many guests plan their events.',
+     o:[['Yes, always',0,0],['Sometimes',8,.06],['No',15,.12]]},
+    {id:'follow', t:'When someone goes quiet after getting a quote, do you follow up?', h:'A second message often wins the booking.',
+     o:[['Always, within 2 days',0,0],['Sometimes',10,.08],['Rarely or never',20,.15]]},
+    {id:'ads', t:'What are your ads set up to get?', h:'Boosted posts mostly buy likes, not inquiries.',
+     o:[['Inquiries: messages or forms',0,0],['Boosted posts, likes and reach',12,0],['We don’t run ads',10,0]]}
+  ];
+  const LEAK = {
+    speed:{n:'Slow first replies', d:'Guests message several venues at once. The first good reply usually wins.', f:'Save 3 ready replies (prices, availability, packages) so anyone on the team can answer in under 15 minutes.'},
+    after:{n:'After-hours inquiries wait', d:'Inquiries at night or on weekends sit until morning, when the guest has already booked elsewhere.', f:'Turn on an instant auto-reply on WhatsApp Business and Instagram that asks for date, guest count and budget.'},
+    follow:{n:'No follow-up after the quote', d:'Most guests who go quiet are just busy. Without a nudge, they drift to whoever follows up.', f:'Send one friendly follow-up on day 2 and one on day 5. Put it in the calendar.'},
+    ads:{n:'Ads aimed at likes, not inquiries', d:'Boosting posts grows reach, but it rarely puts event inquiries in your inbox.', f:'Run one ad with a message or form objective that offers a clear event package.'}
+  };
+  const $ = id => document.getElementById(id);
+  let i = 0, ans = {};
+  const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo({top:0}); };
+  const render = () => {
+    const q = Q[i];
+    $('prog').style.width = (i / 6 * 100) + '%';
+    $('qnum').textContent = `Question ${i + 1} of 6`;
+    $('qtitle').textContent = q.t; $('qhint').textContent = q.h;
+    $('opts').innerHTML = '';
+    q.o.forEach((o, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      b.innerHTML = `<kbd>${k + 1}</kbd><span></span>`; b.querySelector('span').textContent = o[0];
+      b.onclick = () => pick(k);
+      $('opts').appendChild(b);
+    });
+    $('back').style.visibility = i ? 'visible' : 'hidden';
+  };
+  const pick = k => { ans[Q[i].id] = k; i++; if (i < Q.length) render(); else show('s-money'); };
+  document.addEventListener('keydown', e => {
+    if (!$('s-q').classList.contains('on')) return;
+    const n = +e.key; if (n >= 1 && n <= Q[i].o.length) pick(n - 1);
+  });
+  $('start').onclick = () => { i = 0; ans = {}; render(); show('s-q'); };
+  $('back').onclick = () => { if (i) { i--; render(); } };
+  $('back2').onclick = () => { i = Q.length - 1; render(); show('s-q'); };
+  $('again').onclick = () => show('s-intro');
+  const fmt = (n, c) => { const s = {HKD:'HK$',PHP:'₱',USD:'US$',GBP:'£',AED:'AED '}[c]; return s + Math.round(n).toLocaleString('en-US'); };
+  const result = withMoney => {
+    let lost = 0, cold = .1; const found = [];
+    Q.slice(1).forEach(q => { const o = q.o[ans[q.id]]; lost += o[1]; cold += o[2]; if (o[1] > 0) found.push([q.id, o[1]]); });
+    cold = Math.min(cold, .75);
+    const score = Math.max(5, 100 - lost);
+    $('ring').style.setProperty('--v', score); $('scoreN').textContent = score;
+    const [v, sub] = score >= 85 ? ['Your bookings are in good shape', 'Only small leaks. A Health Check can find the next level.']
+      : score >= 60 ? [`${found.length} leak${found.length === 1 ? '' : 's'} found`, 'Some inquiries are going cold before they become bookings.']
+      : [`${found.length} leaks found`, 'A lot of paid-for interest is likely slipping away.'];
+    $('verdict').textContent = v; $('verdictSub').textContent = sub;
+    const inq = Q[0].o[ans.vol][3], coldN = Math.round(inq * cold);
+    const val = +$('val').value, cur = $('cur').value;
+    let r = `<b>About ${coldN} of ~${inq} inquiries a month may be going cold</b>`;
+    if (withMoney && val > 0) {
+      const save = Math.max(1, Math.round(coldN * .1));
+      r += `<span>Winning back just 1 in 10 of them = about ${save} more booking${save === 1 ? '' : 's'}, or <strong>${fmt(save * val, cur)} a month</strong>.</span>`;
+    }
+    r += `<small>Rough estimate from your answers, not a guarantee. A Health Check uses your real numbers.</small>`;
+    $('risk').innerHTML = r;
+    found.sort((a, b) => b[1] - a[1]);
+    $('leaks').innerHTML = found.length ? '' : '<div class="leak"><h3>No big leaks</h3><p>Fast replies, follow-ups and inquiry ads: you are ahead of most venues.</p></div>';
+    found.forEach(([id], k) => {
+      const L = LEAK[id], d = document.createElement('div'); d.className = 'leak';
+      d.innerHTML = `<h3></h3><p></p>${k === 0 ? '<p class="fix"><b>Free fix today:</b> <span></span></p>' : ''}`;
+      d.querySelector('h3').textContent = `${k + 1}. ${L.n}`; d.querySelector('p').textContent = L.d;
+      if (k === 0) d.querySelector('.fix span').textContent = L.f;
+      $('leaks').appendChild(d);
+    });
+    const lines = Q.map(q => `${q.t} ${q.o[ans[q.id]][0]}`).join('\n');
+    const msg = `Hi Crave! I took the Bookings Leak Check. My Leak Score: ${score}/100.\n\n${lines}${withMoney && val > 0 ? `\nOne event is worth about ${fmt(val, cur)}.` : ''}\n\nI'd like a free Bookings Health Check. My venue: `;
+    $('wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    $('mail').href = `mailto:${MAIL}?subject=${encodeURIComponent('Bookings Health Check (Leak Score ' + score + ')')}&body=${encodeURIComponent(msg)}`;
+    show('s-result');
+  };
+  $('finish').onclick = () => result(true);
+  $('skip').onclick = () => result(false);
+})();
+</script>
+</body>
+</html>

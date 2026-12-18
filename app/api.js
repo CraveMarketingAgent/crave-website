@@ -1,0 +1,16 @@
+// Talks to Supabase. The key here is the public one; the database itself decides who can see what.
+{
+const URL_='https://noqtoyvauipknlyfejom.supabase.co',KEY='sb_publishable_TJwKNsq1HtbyoiCl_1uYJg_uwPh4tfm';
+const sb=supabase.createClient(URL_,KEY,{auth:{storageKey:'crave-app',detectSessionInUrl:false}});
+const ok=({data,error})=>{if(error)throw new Error(error.message);return data};
+window.api={
+user:async()=>(await sb.auth.getSession()).data.session?.user?.id||null,
+login:async(email,password)=>{ok(await sb.auth.signInWithPassword({email,password}))},
+logout:()=>sb.auth.signOut({scope:'local'}),
+check:async code=>ok(await sb.rpc('check_invite',{code})),
+join:async b=>{const r=await fetch(URL_+'/functions/v1/join',{method:'POST',headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'try again')},
+load:async()=>{const [a,venues,members,posts,events,rules]=await Promise.all([sb.rpc('is_admin'),sb.from('venues').select('*').order('name'),sb.from('members').select('*'),sb.from('posts').select('*').order('goes_out').limit(500),sb.from('events').select('post_id,who,kind,note,at').in('kind',['fix','no','approve','edit','changed']).order('id',{ascending:false}).limit(1000),sb.from('rules').select('*').order('id',{ascending:false})]);return {admin:ok(a),venues:ok(venues),members:ok(members),posts:ok(posts),events:ok(events),rules:ok(rules)}},
+rpc:async(n,a)=>ok(await sb.rpc(n,a)),
+upload:async(venue,file)=>{const path=venue+'/'+crypto.randomUUID()+'.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type]);ok(await sb.storage.from('posts').upload(path,file,{contentType:file.type}));return path},
+urls:async paths=>Object.fromEntries(ok(await sb.storage.from('posts').createSignedUrls(paths,21600)).filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]))};
+}

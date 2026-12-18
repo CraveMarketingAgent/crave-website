@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Venue posts app demo</title>
+<meta name="description" content="Try a demo of Crave's posts app for events venues. Check each post on your phone, ask for changes and tap approve.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cravemarketingagency.com/demo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your venue's posts, ready to approve">
+<meta property="og:description" content="Try the demo: check each post on your phone, ask for changes and tap approve.">
+<meta property="og:url" content="https://cravemarketingagency.com/demo/">
+<meta property="og:image" content="https://cravemarketingagency.com/og.png">
+<link rel="icon" href="/mark.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light;--o:#E8651A;--k:#1A1A1A;--m:#5E5B57;--l:#E5E2DE;--s:#F1EFEC;--r:#A23F08}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--o);color:var(--k);font:16px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+h1,h2,p{margin:0}h1{font-size:25px;font-weight:800;line-height:1.15}h2{font-size:18px;font-weight:800}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.mut{color:var(--m);font-size:14px}.go{min-height:54px;border-radius:15px;background:var(--o);font-weight:800;width:100%}
+.dk{background:var(--k);color:#fff}.ln{border:1.5px solid #C9C5BF;background:#fff;border-radius:15px;font-weight:700;min-height:54px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:56px;align-items:center;max-width:1080px;margin:auto;padding:28px}
+.side h1{font-size:50px;line-height:1.04}.side p{font-size:18px;font-weight:600;margin:18px 0 24px;max-width:26em}
+.side a{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:15px;background:var(--k);color:#fff;text-decoration:none;font-weight:800}
+#app{position:relative;width:410px;height:min(860px,calc(100dvh - 56px));background:#fff;border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:860px){main{display:block;padding:0}.side{display:none}#app{width:100%;height:100dvh;border-radius:0}}
+.demo{flex:none;display:flex;align-items:center;gap:8px;background:var(--k);color:#fff;font-size:13px;padding:0 6px 0 16px}.demo span{flex:1}.demo button{min-height:44px;padding:0 10px;font-weight:800;color:#FFA36E}
+.top{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px}.top b{display:block;font-size:17px;line-height:1.2}.top div{flex:1}
+.logo{width:40px;height:40px;border-radius:50%;background:#1F4D3A}
+.pz{min-height:44px;padding:0 14px;border:1.5px solid var(--k);border-radius:22px;font-weight:700;font-size:14px}
+.off{margin:0 16px 8px;padding:10px 14px;border-radius:12px;background:var(--k);color:#fff;font-size:14px}
+.body{flex:1;overflow-y:auto;padding:2px 16px 16px}
+.due{display:inline-block;padding:5px 11px;border-radius:9px;font-weight:800;font-size:14px;background:#FFE3D1;color:#7A2F05}.due.calm{background:var(--s);color:var(--m)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}.car::-webkit-scrollbar{display:none}
+.car svg{flex:none;width:100%;height:auto;max-height:36dvh;aspect-ratio:4/5;scroll-snap-align:center;border-radius:16px;display:block;background:var(--s)}
+.wrap{position:relative}.cnt{position:absolute;right:10px;top:10px;background:var(--k);color:#fff;border-radius:10px;padding:3px 10px;font-size:14px;font-weight:700}
+.cap{white-space:pre-line;margin-top:4px}.ch{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.tx{min-height:44px;font-weight:800;color:var(--r);padding:0 2px;font-size:14px}
+.ok{color:#17572F;font-weight:700;font-size:14px}.fx{background:#E6F3EA;color:#17572F;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+.act{flex:none;border-top:1px solid var(--l);padding:10px 16px 8px}.act>div{display:grid;grid-template-columns:1fr 1.15fr 1.5fr;gap:8px}.act .ln{font-size:14px;line-height:1.15;padding:0 4px}
+.all{width:100%;min-height:44px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:var(--k);padding:6px 6px 8px}nav button{min-height:54px;border-radius:12px;color:#fff;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}nav [aria-current]{background:var(--o);color:var(--k)}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin-top:14px}.gr button{text-align:left;padding:0;font-size:14px;line-height:1.3}.gr svg{width:100%;height:auto;border-radius:11px;display:block;margin-bottom:5px}.gr small{display:block;font-size:13px;font-weight:700}
+.gr button[aria-pressed=false] svg{opacity:.3}
+.sh{position:absolute;inset:0;background:#0009;display:flex;align-items:flex-end;z-index:3}.sh>div{background:#fff;width:100%;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 14px;border:1.5px solid #C9C5BF;border-radius:22px;font-weight:600;font-size:15px}.chips [aria-pressed=true]{background:#FFE3D1;border-color:var(--k)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--s)}.seg button{min-height:46px;border-radius:11px;font-weight:700;font-size:15px}.seg [aria-pressed=true]{background:#fff}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}input,textarea{border:1.5px solid #8C8781;border-radius:12px;background:#fff;padding:12px 14px;font-weight:400;font-size:16px;width:100%;resize:none}
+.er{color:#A3230F;font-weight:700;font-size:14px;min-height:20px}.st{display:flex;flex-direction:column;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{background:var(--o);border-radius:20px;padding:18px}.big b{display:block;font-size:72px;line-height:1;font-weight:800}
+.bar{display:grid;grid-template-columns:8.5em 1fr 1.6em;gap:8px;align-items:center;font-size:14px;margin-top:10px}.bar i{display:block;height:22px;border-radius:6px;background:var(--k)}
+.row{display:flex;align-items:center;gap:8px;min-height:54px;border-bottom:1px solid var(--l);font-size:15px}.row span{flex:1}
+.mid{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:100%;padding:16px}
+#toast{position:absolute;left:16px;right:16px;top:50px;z-index:4;background:var(--k);color:#fff;border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;min-height:50px;font-size:15px}#toast[hidden]{display:none}#toast span{flex:1}#toast button{min-height:44px;padding:0 12px;font-weight:800;color:#FFA36E}
+.intro{position:absolute;inset:0;z-index:5;background:var(--o);display:flex;flex-direction:column;padding:24px;gap:14px}.fan{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.fan svg{width:47%;height:auto;max-height:100%;border-radius:16px;flex:none}.fan svg:first-child{transform:rotate(-6deg) translateX(3%)}.fan svg:last-child{transform:rotate(5deg) translateX(-3%) translateY(9%)}.intro h1{font-size:37px;line-height:1.05}.intro p{font-weight:600}
+</style>
+<main>
+<div class="side"><h1>Your venue's posts, ready to approve</h1><p>We make a month of posts for your events venue. You check them on your phone and tap approve.</p><a href="https://cravemarketingagency.com/ph/">Talk to Crave</a></div>
+<div id="app"><div id="view" style="display:contents"></div><div id="toast" role="status" hidden></div></div>
+</main>
+<script>
+{
+const G='#1F4D3A',Y='#F2B33D',C='#FFF6E3',R='#D9482B',B='#2F9FC4';
+const scene={
+pool:`<rect width="400" height="500" fill="#BDE6EE"/><circle cx="320" cy="76" r="38" fill="${Y}"/><path d="M0 190h400v60H0z" fill="#3C7A4F"/><path d="M60 250l30-100M92 150q-60-20-66 26q34-30 66-26q-20-48 30-54q-22 24-30 54q50-30 70 14q-38-18-70-14" fill="#2B6340" stroke="#7A5230" stroke-width="7"/><path d="M0 250h400v250H0z" fill="#EAD9B8"/><path d="M40 284h330l30 110H0z" fill="${B}"/><path d="M60 316q30-12 60 0t60 0t60 0t60 0M40 352q35-12 70 0t70 0t70 0t70 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>`,
+garden:`<rect width="400" height="500" fill="#DCEBD0"/><g fill="#2B6340"><circle cx="40" cy="110" r="90"/><circle cx="370" cy="100" r="100"/></g><path d="M0 240h400v260H0z" fill="#6FA35A"/><path d="M165 240h70l70 260H95z" fill="#fff"/><path d="M130 250V130a70 70 0 01140 0v120" fill="none" stroke="#fff" stroke-width="16"/><g fill="#F3B7B0"><circle cx="130" cy="140" r="18"/><circle cx="148" cy="92" r="20"/><circle cx="200" cy="64" r="22"/><circle cx="252" cy="92" r="20"/><circle cx="270" cy="140" r="18"/></g><g fill="${C}"><path d="M50 280h44v34H50zM40 340h50v38H40zM306 280h44v34h-44zM312 340h50v38h-50z"/></g>`,
+party:`<rect width="400" height="500" fill="#163A4A"/><path d="M0 40q100 70 200 10t200 0M0 100q120 60 220 8t180 10" fill="none" stroke="#fff" stroke-width="3"/><g fill="${Y}">${[30,90,150,210,270,330,380].map((x,i)=>`<circle cx="${x}" cy="${62+i%3*9}" r="9"/><circle cx="${x-14}" cy="${126+i%2*10}" r="8"/>`).join('')}</g><g><ellipse cx="90" cy="200" rx="28" ry="34" fill="${R}"/><ellipse cx="310" cy="196" rx="28" ry="34" fill="${R}"/><ellipse cx="346" cy="220" rx="24" ry="30" fill="${C}"/></g><path d="M130 290h140v-50H130zM155 240h90v-40h-90z" fill="${C}"/><path d="M200 200v-26" stroke="${Y}" stroke-width="7"/><path d="M60 290h280v210H60z" fill="${R}"/>`,
+room:`<rect width="400" height="500" fill="#F3DFC3"/><path d="M70 40h140v130H70z" fill="#8FD0E0"/><path d="M70 125h140v45H70z" fill="${B}"/><path d="M140 40v130M70 40h140v130H70z" fill="none" stroke="#fff" stroke-width="9"/><path d="M310 40v70M280 150l14-40h32l14 40z" fill="${Y}" stroke="#7A5230" stroke-width="4"/><path d="M30 200h340v90H30z" fill="#7A5230"/><path d="M30 250h340v90H30z" fill="#fff"/><path d="M30 290h340v90H30z" fill="${G}"/><rect x="60" y="224" width="110" height="44" rx="14" fill="${C}"/><rect x="230" y="224" width="110" height="44" rx="14" fill="${C}"/>`,
+xmas:`<rect width="400" height="500" fill="#7E1F1B"/><g fill="#fff">${[[50,60],[120,120],[330,60],[360,170],[40,210],[280,110],[90,30]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="5"/>`).join('')}</g><path d="M200 60l14 30 33 4-24 23 6 33-29-16-29 16 6-33-24-23 33-4z" fill="${Y}"/><path d="M200 130L90 320h220z" fill="${G}"/><path d="M200 100l-70 120h140z" fill="#2B6340"/><g fill="${Y}"><circle cx="180" cy="190" r="8"/><circle cx="224" cy="220" r="8"/><circle cx="160" cy="270" r="9"/><circle cx="240" cy="284" r="9"/></g><path d="M60 290h70v60H60zM280 300h60v50h-60z" fill="${C}"/><path d="M95 290v60M310 300v50" stroke="${R}" stroke-width="9"/>`,
+grill:`<rect width="400" height="500" fill="#F7B267"/><circle cx="200" cy="170" r="90" fill="#FFE3A8"/><path d="M0 230h400v270H0z" fill="#3C7A4F"/><path d="M110 210h180q-10 80-90 80t-90-80z" fill="#1A1A1A"/><path d="M150 285l-30 90M250 285l30 90" stroke="#1A1A1A" stroke-width="10"/><path d="M104 206h192" stroke="#777" stroke-width="8"/><g stroke="#7A5230" stroke-width="5"><path d="M130 196h60M210 196h60"/></g><g fill="${R}"><rect x="138" y="184" width="42" height="20" rx="8"/><rect x="218" y="184" width="42" height="20" rx="8"/></g><path d="M160 160q-16-20 0-40t0-40M230 160q-16-20 0-40t0-40" fill="none" stroke="#fff" stroke-width="6" opacity=".7"/>`};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const wrapT=(t,n)=>{const o=[''];for(const w of String(t).split(' ')){if((o[o.length-1]+' '+w).trim().length>n)o.push(w);else o[o.length-1]=(o[o.length-1]+' '+w).trim()}return o.slice(0,3)};
+const art=(s,alt='')=>{const L=wrapT(s[1],17);return `<svg viewBox="0 0 400 500" role="img" aria-label="${esc(alt||s[1])}"><svg width="400" height="500">${scene[s[0]]}</svg><path d="M0 ${s[2]?322:350}q100-30 200 0t200 0v180H0z" fill="${G}"/><g fill="#fff" font-family="Young Serif,Georgia,serif" font-size="34">${L.map((l,i)=>`<text x="28" y="${(s[2]?372:404)+i*38}">${esc(l)}</text>`).join('')}</g>${s[2]?`<text x="28" y="${L.length>1?466:440}" fill="${Y}" font-family="Manrope,sans-serif" font-weight="800" font-size="${L.length>1?44:54}">${s[2]}</text>`:''}</svg>`};
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const posts=()=>[
+['Pool day',1,'owner',[['pool','Barkada day by the pool','₱7,000']],"Planning a day out with the barkada? Our pool is ready for you.\n\nDay use is 8 AM to 5 PM, ₱7,000, good for 15 pax.\n\nMessage us your date.","Pool day na! Isama ang buong barkada.\n\n8 AM to 5 PM, ₱7,000, good for 15 pax.\n\nMessage us your date."],
+['Garden wedding',3,'owner',[['garden','Say “I do” in the garden'],['garden','Garden ceremony for 100','₱65,000'],['party','Then party till late']],"Your garden wedding can start here.\n\nCeremony and reception for 100 pax start at ₱65,000.\n\nMessage us to check your date.","Dream mo ba ang garden wedding? Dito na.\n\n100 pax, starts at ₱65,000.\n\nMessage us to check your date."],
+['Overnight stay',5,'owner',[['room','Stay the night','₱3,500']],"Stay a little longer. Our room for two is ₱3,500 a night, with pool use included.\n\nMessage us to book.","Bitin ang isang araw? Dito na matulog.\n\nRoom for two, ₱3,500 a night, kasama ang pool.\n\nMessage us to book."],
+['Christmas greeting',7,'owner',[['xmas','Merry Christmas from our family']],"Merry Christmas from all of us.\n\nThank you for celebrating with us this year.","Merry Christmas from our family to yours!\n\nSalamat sa lahat ng nag-celebrate dito ngayong taon."],
+['Birthday packages',9,'staff',[['party','Your birthday, your way'],['party','Hall for 100 pax','₱49,500'],['pool','Or by the pool']],"Indoors or by the pool? Pick your birthday setup.\n\nHall for 100 pax starts at ₱49,500.\n\nMessage us your date.","Birthday mo, ikaw bahala!\n\nHall for 100 pax, starts at ₱49,500.\n\nMessage us your date."],
+['Grill and chill',11,'staff',[['grill','Grill, sing, repeat']],"Bring the food. We have the grill and videoke ready.\n\nMessage us for day use.","Dala lang kayo ng ihaw. May grill at videoke na kami!\n\nMessage us for day use."],
+['Family reunion',14,'staff',[['garden','Room for the whole clan','₱7,000']],"Planning a family reunion? There's space for everyone.\n\nDay use is ₱7,000, good for 15 pax.","Reunion na! Kasya kayong lahat dito.\n\nDay use ₱7,000, good for 15 pax."]
+].map((a,i)=>({id:'p'+i,name:a[0],d:iso(day(a[1])),st:a[2],sl:a[3],cap:a[4],alt:a[5],seen:1}));
+const fresh=()=>({intro:true,tab:'ok',role:'owner',posts:posts(),pause:false,sheet:'',chip:'',note:'',scope:'once',err:'',pick:[],edit:false,draft:'',topic:'',when:iso(day(2)),more:'',rules:['Use real venue photos only','Never repeat a photo within 60 days','Show the pax beside every price','Keep captions short']});
+let S=fresh();if(innerWidth>860)S.intro=false;let prev=null,tt,v=document.getElementById('view'),T=document.getElementById('toast');
+const parse=d=>new Date(d+'T00:00:00'),left=d=>Math.round((parse(d)-parse(iso(new Date())))/864e5);
+const dt=(d,o={month:'short',day:'numeric'})=>parse(d).toLocaleDateString('en-US',o);
+const due=n=>n<0?'Late':n===0?'Goes out today':n===1?'Goes out tomorrow':`Goes out in ${n} days`;
+const LB={owner:['Needs final OK','#A23F08'],staff:['With staff','#5E5B57'],sched:['Scheduled','#17572F'],fix:['Being fixed','#5E5B57'],no:["Won't post",'#A3230F'],make:['Being made','#5E5B57']};
+const queue=()=>S.posts.filter(p=>p.st===S.role).sort((a,b)=>a.d<b.d?-1:1);
+const say=(m,u)=>{clearTimeout(tt);prev=u||null;T.innerHTML=`<span>${esc(m)}</span>${u?'<button data-a="undo">Undo</button>':''}`;T.hidden=false;tt=setTimeout(()=>{T.hidden=true},4200)};
+const snap=()=>JSON.stringify({posts:S.posts,rules:S.rules});
+const ic={ok:'<path d="M4 12l5 5L20 6"/>',cal:'<path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/>',add:'<path d="M12 5v14M5 12h14"/>',res:'<path d="M5 20V12M12 20V5M19 20v-6"/>',br:'<path d="M3 6h7l2 2h9v11H3z"/>'};
+const approveScr=()=>{const q=queue(),p=q[0],own=S.role==='owner';
+if(!p){const w=S.posts.filter(x=>x.st==='staff').length;return `<div class="body"><div class="mid"><h1>${own?"You're all caught up":'Your check is done'}</h1><p class="mut">${own?(w?`Your staff still have ${w} to check. We'll message you when they're ready.`:'Approved posts go out on their dates.'):'The owner now gives the final OK.'}</p><button class="go dk" data-a="tab" data-v="cal">See the calendar</button></div></div>`}
+const n=left(p.d),sl=p.sl;
+return `<div class="body"><div class="hd"><h1>${esc(p.name)}</h1><span class="due ${n>2?'calm':''}">${due(n)}</span></div>${p.was?`<div class="fx"><b>Fixed.</b> ${esc(p.was)}</div>`:''}
+<div class="wrap"><div class="car" id="car" tabindex="0" aria-label="Post images">${sl.map((s,i)=>art(s,`${p.name}, image ${i+1} of ${sl.length}`)).join('')}</div>${sl.length>1?`<span class="cnt" id="cnt">1 of ${sl.length}, swipe</span>`:''}</div>
+${S.edit?`<label style="margin-top:10px">Edit caption<textarea id="draft" data-k="draft" rows="6">${esc(S.draft)}</textarea></label><div class="two" style="margin-top:8px"><button class="ln" data-a="editoff">Cancel</button><button class="go dk" data-a="save">Save caption</button></div>`:`<div class="ch"><span class="ok">✓ Price and date checked</span><button class="tx" data-a="edit">Edit caption</button></div><p class="cap">${esc(p.cap)}</p>`}</div>
+${S.edit?'':`<div class="act"><div><button class="ln" data-a="sheet" data-v="no">Don't post</button><button class="ln" data-a="sheet" data-v="fix">Ask for a change</button><button class="go" data-a="yes">Approve</button></div><button class="all" data-a="sheet" data-v="all">See all ${q.length} together</button></div>`}`};
+const calScr=()=>`<div class="body"><h1>Calendar</h1><p class="mut">${S.posts.filter(p=>p.st==='sched').length} scheduled, ${S.posts.filter(p=>p.st==='owner'||p.st==='staff').length} waiting</p><div class="gr">${[...S.posts].sort((a,b)=>a.d<b.d?-1:1).map(p=>`<button data-a="see" data-v="${p.id}">${art(p.sl[0],p.name)}<b>${dt(p.d)}</b><small style="color:${LB[p.st][1]}">${S.pause&&p.st==='sched'?'On hold':LB[p.st][0]}</small></button>`).join('')}</div></div>`;
+const addScr=()=>`<div class="body st"><div><h1>Need a post fast?</h1><p class="mut">Closed for a day? New promo? Tell us and the post gets made.</p></div><label>What's it about?<input id="topic" data-k="topic" value="${esc(S.topic)}" placeholder="Closed Sunday for a private event" maxlength="60"></label><label>When should it go out?<input id="when" data-k="when" type="date" min="${iso(new Date())}" value="${S.when}"></label><label>Details to include<textarea id="more" data-k="more" rows="3" placeholder="We open again Monday, 8 AM">${esc(S.more)}</textarea></label><div class="er" role="alert">${S.err}</div><button class="go" data-a="make">Make this post</button></div>`;
+const resScr=()=>`<div class="body st"><div><h1>This month</h1><p class="mut">Sample numbers, to show how your report looks.</p></div><div class="big"><b>18</b><span style="font-weight:700">people messaged you from your posts</span></div><div><h2>Posts that brought messages</h2>${[['Garden wedding',7],['Pool day',5],['Birthdays',4],['Overnight stay',2]].map(a=>`<div class="bar"><span>${a[0]}</span><i style="width:${a[1]/7*100}%"></i><b>${a[1]}</b></div>`).join('')}</div><div><h2>Next month</h2><p>Garden weddings got the most messages, so the next batch has more of them.</p></div></div>`;
+const brScr=()=>`<div class="body st"><h1>Your brand</h1><div><h2>What we use</h2>${['Your photos and videos','Your packages and prices','Your logo and colors','Posts you like'].map(x=>`<div class="row"><span>${x}</span><b class="ok">✓ Added</b></div>`).join('')}</div><div><h2>What it has learned from you</h2>${S.rules.map((r,i)=>`<div class="row"><span>${esc(r)}</span><button class="tx" data-a="drop" data-v="${i}" aria-label="Remove rule: ${esc(r)}">Remove</button></div>`).join('')}</div><a class="go dk" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://cravemarketingagency.com/ph/">Talk to Crave</a><button class="all" data-a="reset">Start the demo over</button></div>`;
+const sheet=()=>{const k=S.sheet;if(!k)return'';let h='';
+if(k==='all'){const q=queue();h=`<div class="hd"><h2>Check all ${q.length}</h2><button class="tx" data-a="close">Close</button></div><p class="mut">Tap a post to leave it out. Swipe posts open one by one later.</p><div class="gr" style="margin:0">${q.map(p=>`<button data-a="pick" data-v="${p.id}" aria-pressed="${S.pick.includes(p.id)}">${art(p.sl[0],p.name)}<b>${dt(p.d)}</b><small>${p.sl.length>1?p.sl.length+' images':esc((p.sl[0][2]||''))}</small></button>`).join('')}</div><div class="er" role="alert">${S.err}</div><button class="go" data-a="all">Approve ${S.pick.length} post${S.pick.length===1?'':'s'}</button>`}
+else if(k==='pause')h=`<h2>Pause all posting?</h2><p>Nothing goes out until you turn it back on. Use this for typhoons or sudden news.</p><div class="two"><button class="ln" data-a="close">Keep posting</button><button class="go dk" data-a="pause">Pause all</button></div>`;
+else if(k==='no')h=`<h2>Don't post this?</h2><p>It won't go out. You can undo it right after.</p><div class="two"><button class="ln" data-a="close">Keep it</button><button class="go dk" data-a="no">Don't post</button></div>`;
+else if(k[0]==='p'){const p=S.posts.find(x=>x.id===k);h=`<div class="hd"><h2>${esc(p.name)}, ${dt(p.d)}</h2><button class="tx" data-a="close">Close</button></div><div class="car">${p.sl.map(s=>art(s)).join('')}</div><p class="cap">${esc(p.cap)}</p>`}
+else h=`<div class="hd"><h2>What should change?</h2><button class="tx" data-a="close">Cancel</button></div><div class="chips">${['Too formal','Too long','Wrong photo','Wrong price'].map(c=>`<button data-a="chip" data-v="${c}" aria-pressed="${S.chip===c}">${c}</button>`).join('')}</div><label>Add a note<textarea id="note" data-k="note" rows="2" placeholder="Make it more Taglish">${esc(S.note)}</textarea></label><div class="seg"><button data-a="scope" data-v="once" aria-pressed="${S.scope==='once'}">Just this post</button><button data-a="scope" data-v="always" aria-pressed="${S.scope==='always'}">Every post</button></div><div class="er" role="alert">${S.err}</div><button class="go" data-a="send">Send</button>`;
+return `<div class="sh"><div role="dialog" aria-modal="true">${h}</div></div>`};
+const draw=()=>{const old=document.getElementById('car')?.scrollLeft;
+v.innerHTML=S.intro?`<div class="intro"><div class="fan">${art(['garden','Say “I do” in the garden'])}${art(['pool','Barkada day by the pool','₱7,000'])}</div><h1>Your venue's posts, ready to approve</h1><p>We make the posts. You check them on your phone and tap approve. Try it with a sample venue.</p><button class="go dk" data-a="start">Try the demo</button></div>`:
+`<div class="demo"><span>Demo, viewing as <b>${S.role}</b></span><button data-a="role">See it as ${S.role==='owner'?'staff':'owner'}</button></div><div class="top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29V19a9 9 0 0118 0v10" fill="none" stroke="${Y}" stroke-width="3.5"/></svg><div><b>Your Venue</b><span class="mut">Sample venue</span></div><button class="pz" data-a="${S.pause?'resume':'sheet'}" data-v="pause">${S.pause?'Resume':'Pause all'}</button></div>${S.pause?'<div class="off"><b>All posting is paused.</b></div>':''}${{ok:approveScr,cal:calScr,add:addScr,res:resScr,br:brScr}[S.tab]()}<nav aria-label="Main">${[['ok','Approve'],['cal','Calendar'],['add','New'],['res','Results'],['br','Brand']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[t[0]]}</svg>${t[1]}</button>`).join('')}</nav>${sheet()}`;
+const c=document.getElementById('car');if(c&&c.children.length>1){const p=queue()[0];const f=()=>{const i=Math.round(c.scrollLeft/c.clientWidth)+1;p.seen=Math.max(p.seen,i);const n=document.getElementById('cnt');if(n)n.textContent=i+' of '+c.children.length};c.onscroll=f;if(old&&c.dataset)c.scrollLeft=lastP===p.id?old:0;lastP=p.id}};
+let lastP='';
+const move=(ids,st,m)=>{const u=snap();S.posts.forEach(p=>{if(ids.includes(p.id)){p.st=st;p.was=''}});S.sheet='';draw();say(m,u)};
+const next=()=>S.role==='owner'?'sched':'owner';
+const A={
+start(){S.intro=false},tab(x){T.hidden=true;S.tab=x;S.edit=false;S.err=''},role(){S.role=S.role==='owner'?'staff':'owner';S.tab='ok';S.edit=false},
+sheet(x){S.sheet=x;S.err='';S.chip='';S.note='';S.scope='once';S.pick=queue().filter(p=>p.sl.length<=p.seen).map(p=>p.id)},close(){S.sheet='';S.err=''},see(x){S.sheet=x},
+pause(){S.pause=true;S.sheet='';say('All posting paused')},resume(){S.pause=false;say('Posting is back on')},
+yes(){const p=queue()[0];if(p.seen<p.sl.length){const c=document.getElementById('car');c.scrollTo({left:c.clientWidth*p.seen,behavior:'smooth'});say('See every image first, then approve');return false}move([p.id],next(),S.role==='owner'?'Scheduled for '+dt(p.d):'Sent to the owner');return false},
+pick(x){S.err='';const p=S.posts.find(a=>a.id===x);if(S.pick.includes(x))S.pick=S.pick.filter(a=>a!==x);else if(p.seen<p.sl.length)S.err='Open “'+esc(p.name)+'” first. It has '+p.sl.length+' images.';else S.pick.push(x)},
+all(){if(!S.pick.length){S.err='Pick at least one post.';return}const n=S.pick.length;move([...S.pick],next(),n+(n===1?' post ':' posts ')+(S.role==='owner'?'scheduled':'sent to the owner'));return false},
+no(){move([queue()[0].id],'no',"This post won't go out");return false},
+edit(){S.edit=true;S.draft=queue()[0].cap},editoff(){S.edit=false},save(){if(!S.draft.trim()){say('The caption is empty');return false}const u=snap();queue()[0].cap=S.draft.trim();S.edit=false;say('Caption saved',u)},
+chip(x){S.chip=S.chip===x?'':x;S.err=''},scope(x){S.scope=x},
+send(){const t=S.note.trim();if(!t&&!S.chip){S.err='Pick a reason or add a note.';return}
+const p=queue()[0],why=S.chip,u=snap(),role=S.role,rule=t||{'Too formal':'Less formal, more Taglish','Too long':'Keep captions to 2 lines','Wrong photo':'Match the photo to the package','Wrong price':'Double-check every price'}[why];
+if(S.scope==='always'&&!S.rules.includes(rule))S.rules.unshift(rule);const al=S.scope==='always';p.st='fix';S.sheet='';say(al?'Sent, and saved as a rule in Brand':'Sent. It comes back here when fixed',u);
+setTimeout(()=>{const q=S.posts.find(a=>a.id===p.id);if(!q||q.st!=='fix')return;q.st=role;q.was=why==='Too formal'?'More casual and Taglish now.':why==='Too long'?'Shorter caption now.':'In the real app, your note is applied here: '+rule;if(why==='Too formal')q.cap=q.alt;if(why==='Too long'){const l=q.cap.split('\n\n');q.cap=[l[0],l[l.length-1]].join('\n\n')}if(!S.edit&&!S.sheet&&S.tab!=='add')draw();say(q.name+' is fixed')},3200)},
+make(){if(!S.topic.trim()){S.err='Enter what the post is about.';return}if(!S.when||left(S.when)<0){S.err='Pick today or a later date.';return}
+const id='n'+Date.now();S.posts.push({id:id.replace('n','pn'),name:S.topic.trim(),d:S.when,st:'make',sl:[['garden',S.topic.trim()]],cap:S.more.trim()||S.topic.trim(),alt:S.more.trim()||S.topic.trim(),seen:1});const pid=id.replace('n','pn');S.topic='';S.more='';S.err='';S.tab='cal';say('Making your post');
+setTimeout(()=>{const p=S.posts.find(a=>a.id===pid);if(p&&p.st==='make'){p.st='staff';if(!S.edit&&!S.sheet&&S.tab!=='add')draw();say('Your post is ready for staff to check')}},2600)},
+drop(x){const u=snap();S.rules.splice(+x,1);say('Rule removed',u)},
+undo(){if(prev){Object.assign(S,JSON.parse(prev));prev=null}T.hidden=true},
+reset(){S=fresh();if(innerWidth>860)S.intro=false;T.hidden=true}};
+document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a](b.dataset.v)!==false)draw()});
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(k)S[k]=e.target.value});
+const boot=d=>{if(d&&d.posts)S=d;draw()};const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(boot):boot(h?.data);
+}
+</script>
+</body>
+</html>

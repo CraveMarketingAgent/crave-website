@@ -69,6 +69,15 @@ main{flex:1;padding:clamp(28px,6vw,64px) max(5vw,18px)}
 .leak p{color:var(--soft)}
 .leak .fix{margin-top:8px;color:var(--ink)}
 .leak .fix b{color:var(--or)}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin:0 0 20px;position:relative}
+.lead h2{font-size:clamp(22px,4vw,30px);font-weight:800}
+.lead p{margin:8px 0 16px;color:var(--soft)}
+.lead .lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:600px){.lead .lg{grid-template-columns:minmax(0,1fr)}}
+.lead label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.lead input{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;min-height:48px;background:var(--bg);color:var(--ink)}
+.lead .small{font-size:13px;margin:12px 0 0}.lead .small a{color:inherit}
+.lead .ok{background:#e9f8ee;color:#16622f;border-radius:12px;padding:12px 14px;margin:14px 0 0;font-weight:600}
 .cta{background:var(--or);color:#fff;border-radius:24px;padding:24px}
 .cta h2{font-size:clamp(22px,4vw,30px);font-weight:800}
 .cta p{color:#fff3ea;margin:8px 0 18px}
@@ -130,11 +139,33 @@ footer .wrap{max-width:1180px;display:flex;justify-content:space-between;gap:12p
     <div class="risk" id="risk"></div>
     <h2 style="font-size:24px;font-weight:800;margin:8px 0 12px">Your leaks, biggest first</h2>
     <div class="leaks" id="leaks"></div>
+    <form class="lead" id="lead" action="https://submit.jotform.com/submit/263524109753054" method="post" target="leadsink">
+      <h2>Save your results and join the list</h2>
+      <p>Leave your details and we'll keep your Leak Score on file, email you your score, and follow up with ideas for your venue.</p>
+      <input type="hidden" name="formID" value="263524109753054">
+      <input type="hidden" name="simple_spc" value="263524109753054-263524109753054">
+      <input type="hidden" name="q7_q7_textbox5" id="l_score">
+      <input type="hidden" name="q8_q8_textbox6" id="l_leaks">
+      <input type="hidden" name="q9_q9_textbox7" value="Leak Check">
+      <div class="lg">
+        <label>Your name<input id="l_name" name="q2_q2_fullname0[first]" autocomplete="name" required></label>
+        <label>Email<input id="l_email" name="q3_q3_email1" type="email" autocomplete="email" required></label>
+        <label>Venue name<input id="l_venue" name="q4_q4_textbox2" autocomplete="organization" required></label>
+        <label>Country<input id="l_country" name="q5_q5_textbox3" autocomplete="country-name"></label>
+        <label>WhatsApp or mobile (optional)<input id="l_phone" name="q6_q6_phone4[full]" type="tel" autocomplete="tel"></label>
+      </div>
+      <div style="position:absolute;left:-5000px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit" id="l_send">Save my results</button>
+      <p class="small">By sending, you agree we can contact you about your venue. See our <a href="/privacy/">privacy page</a>.</p>
+      <p class="ok" id="l_ok" hidden>Thanks! You're on the list. We'll be in touch soon. Want to talk sooner? Book a call below.</p>
+    </form>
+    <iframe name="leadsink" title="Form sender" hidden></iframe>
     <div class="cta">
       <h2>Want us to look at the real numbers?</h2>
       <p>Book a free 30-minute Bookings Health Check. We check your ads and how inquiries are handled, then send a one-page report. We only take 5 a month.</p>
       <div class="row">
-        <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send my score on WhatsApp</a>
+        <a class="btn" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Book my free Health Check call</a>
+        <a class="alt" id="wa" href="#" target="_blank" rel="noopener">Send my score on WhatsApp</a>
         <a class="alt" id="mail" href="#">or email us</a>
       </div>
     </div>
@@ -227,8 +258,14 @@ footer .wrap{max-width:1180px;display:flex;justify-content:space-between;gap:12p
     const msg = `Hi Crave! I took the Bookings Leak Check. My Leak Score: ${score}/100.\n\n${lines}${withMoney && val > 0 ? `\nOne event is worth about ${fmt(val, cur)}.` : ''}\n\nI'd like a free Bookings Health Check. My venue: `;
     $('wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
     $('mail').href = `mailto:${MAIL}?subject=${encodeURIComponent('Bookings Health Check (Leak Score ' + score + ')')}&body=${encodeURIComponent(msg)}`;
+    $('l_score').value = score + '/100';
+    $('l_leaks').value = found.map(([id]) => LEAK[id].n).join('; ') || 'No big leaks';
     show('s-result');
   };
+  $('lead').addEventListener('submit', () => {
+    $('l_send').disabled = true; $('l_send').textContent = 'Sending...';
+    setTimeout(() => { $('l_ok').hidden = false; $('l_send').textContent = 'Saved'; }, 1200);
+  });
   $('finish').onclick = () => result(true);
   $('skip').onclick = () => result(false);
 })();

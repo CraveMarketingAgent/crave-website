@@ -180,6 +180,13 @@ s{color:var(--mute);font-size:20px}
 @media(max-width:760px){.addons .grid{grid-template-columns:minmax(0,1fr)}}
 .addons b{display:block;color:#f4ece0}.addons span{color:#cfc5b6;font-size:15px}.addons p{color:#cfc5b6;margin:0}
 details a{color:var(--redd)}
+.quiz{margin-top:24px;background:#f4ece0;border-radius:18px;padding:clamp(16px,3vw,28px);color:#0b0b0b}
+.quiz iframe{display:block;width:100%;height:560px;border:0;background:transparent}
+.cal{min-height:0}
+.calendly-inline-widget{min-width:280px;height:720px}
+.calfb{margin:0;padding:12px 18px 16px;font-size:14px;color:#4a443d}.calfb a{color:#b3431b;font-weight:700}
+.calfb.big{font-size:16px;padding:28px}
+@media(max-width:600px){.calendly-inline-widget{height:1050px}}
 </style>
 </head>
 <body>
@@ -189,9 +196,9 @@ details a{color:var(--redd)}
 <nav><div class="in">
   <a class="logo" href="#top">Crave</a>
   <div class="links">
-    <a href="/leak-check/">Free check</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#team">Team</a><a href="#price">Price</a><a href="#faq">FAQ</a>
+    <a href="#check">Free check</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#team">Team</a><a href="#price">Price</a><a href="#faq">FAQ</a>
   </div>
-  <a class="btn p" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Book a free call</a>
+  <a class="btn p" href="#contact">Book a free call</a>
 </div></nav>
 
 <header class="band hero" id="top"><div class="in">
@@ -201,8 +208,8 @@ details a{color:var(--redd)}
     <p class="lead">We run your Facebook and Instagram ads, reply to every inquiry fast, follow up on day 2 and day 5, and send you a bookings report every month. You run the floor. We fill the calendar.</p>
     <div class="price"><b>US$750</b><s>US$1,000</s><span>a month for your first 3 months · then US$1,000 · ad budget paid to Meta separately</span></div>
     <div class="row">
-      <a class="btn p" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Book a free Health Check</a>
-      <a class="btn g" href="/leak-check/">Take the free 60-second check</a>
+      <a class="btn p" href="#contact">Book a free Health Check</a>
+      <a class="btn g" href="#check">Take the free 60-second check</a>
     </div>
     <ul class="ticks">
       <li>30-day promise: your inquiry target agreed in writing first</li>
@@ -245,7 +252,14 @@ details a{color:var(--redd)}
     <div class="card pain"><q>I don't have time to make content.</q><p><b>Fix:</b> we make the ads from your photos. You approve in minutes.</p></div>
     <div class="card pain"><q>We tried boosting posts and it was money down the drain.</q><p><b>Fix:</b> a target agreed in writing and a 30-day promise.</p></div>
   </div>
-  <div class="row" style="margin-top:28px"><a class="btn p" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Fix my booking leaks</a><a class="btn g" href="https://cravemarketingagency.com/leak-check/">Take the 60-second Leak Check</a></div>
+  <div class="row" style="margin-top:28px"><a class="btn p" href="#contact">Fix my booking leaks</a><a class="btn g" href="#check">Take the 60-second check</a></div>
+</div></section>
+
+<section class="band" id="check" style="background:var(--deep);color:#f4ece0"><div class="in">
+  <span class="tag" style="color:var(--red)">Free · 60 seconds · no sign-up</span>
+  <h2>Where are your bookings leaking?</h2>
+  <p class="lead" style="color:#cfc5b6">Six quick questions. Get your Leak Score, your biggest leaks and one fix you can use today.</p>
+  <div class="quiz"><iframe id="quiz" src="/leak-check/?embed=1" title="60-second Bookings Leak Check" loading="lazy"></iframe></div>
 </div></section>
 
 <section class="band" id="how" style="background:var(--soft)"><div class="in">
@@ -274,7 +288,7 @@ details a{color:var(--redd)}
     <h2>3 private bookings to 13 in two months</h2>
     <p class="lead">Same venue, same staff. We started ads, fast replies and follow-ups in September. By November: 236 inquiries and 13 bookings from under US$100 in ad spend.</p>
     <p class="note">Venue in the Philippines, not named for privacy. Ad costs are lower there than in the US or UK, so your budget will be higher. Results vary by venue, season and budget.</p>
-    <div class="row"><a class="btn p" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Get this for my venue</a></div>
+    <div class="row"><a class="btn p" href="#contact">Get this for my venue</a></div>
   </div>
   <div class="card">
     <h3>Private bookings per month</h3>
@@ -313,7 +327,7 @@ details a{color:var(--redd)}
       </ul>
       <div class="promise"><b>30-day promise.</b> We agree your inquiry target in writing before we start. If it works, we continue. If not, we end with respect.</div>
       <p style="margin:16px 0 0;font-size:15px">After your first 3 months, the price is US$1,000/month.</p>
-      <div class="row" style="margin-top:18px"><a class="btn p" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Claim the launch price</a></div>
+      <div class="row" style="margin-top:18px"><a class="btn p" href="#contact">Claim the launch price</a></div>
     </div>
     <div class="side">
       <h3>Straight talk</h3>
@@ -361,7 +375,7 @@ details a{color:var(--redd)}
   <details><summary>How much of my time does this take?</summary><p>About 30 minutes a month: sending photos, approving ads and a 15-minute report call.</p></details>
   <details><summary>Do you use AI?</summary><p>Yes, our own AI system helps us work faster. A person reviews every ad and reply before it goes out.</p></details>
   <details><summary>What do I get from the free Health Check?</summary><p>A 30-minute video call and a one-page report on where your bookings are leaking: your page, your ads and how fast inquiries get answered. It's yours to keep, whatever you decide.</p></details>
-  <details><summary>What's the 60-second check?</summary><p>Six quick questions that give you a Leak Score and one fix you can use today. <a href="/leak-check/">Take it here</a>. Your answers stay on your device unless you send them to us.</p></details>
+  <details><summary>What's the 60-second check?</summary><p>Six quick questions that give you a Leak Score and one fix you can use today. <a href="#check">Take it here</a>. Your answers stay on your device unless you send them to us.</p></details>
   <details><summary>Can I cancel?</summary><p>Yes. Terms are in your service agreement before you sign.</p></details>
 </div></section>
 
@@ -382,17 +396,27 @@ details a{color:var(--redd)}
     <p style="margin:14px 0 0">hello@cravemarketingagency.com</p>
   </div>
   <div class="cal" id="cal">
-    <div class="calph">
-      <h3>Book your free Health Check</h3>
-      <p>30 minutes · video call</p>
-      <a class="btn p" id="calbtn" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Pick a time</a>
-      <p class="note">Opens our booking calendar. Times show in your own time zone, Monday to Friday.</p>
-    </div>
+    <div class="calendly-inline-widget" id="calw" data-url="https://calendly.com/hello-cravemarketingagency/30min?hide_gdpr_banner=1&primary_color=e15a2b"></div>
+    <p class="calfb" id="calfb">Calendar not showing? <a id="calbtn" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Open it here</a>. Times show in your own time zone, Monday to Friday.</p>
   </div>
 </div></section>
 
 <footer>Crave Marketing Agency · Philippines (GMT+8) · <a href="/leak-check/">Leak Check</a> · <a href="/ph/">Philippine site</a> · <a href="/privacy/">Privacy</a> · © 2026</footer>
 
-<div class="sticky"><span><b>Launch price US$750/month</b> · first 3 months</span><a class="btn p" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener">Book a free call</a></div>
+<div class="sticky"><span><b>Launch price US$750/month</b> · first 3 months</span><a class="btn p" href="#contact">Book a free call</a></div>
+<script>
+{
+  const q = document.getElementById("quiz");
+  const fit = () => { try { const h = q.contentDocument.documentElement.scrollHeight; if (h > 200) q.style.height = h + "px"; } catch (e) {} };
+  q.addEventListener("load", () => { fit(); try { new ResizeObserver(fit).observe(q.contentDocument.body); } catch (e) {} });
+  let calOK = false;
+  addEventListener("message", e => { if (e.origin === "https://calendly.com" && /^calendly\./.test(e.data && e.data.event || "")) calOK = true; });
+  const load = () => {
+    const sc = document.createElement("script"); sc.src = "https://assets.calendly.com/assets/external/widget.js"; sc.async = true; document.body.appendChild(sc);
+    setTimeout(() => { if (!calOK) { document.getElementById("calw").style.display = "none"; const f = document.getElementById("calfb"); f.classList.add("big"); f.innerHTML = '<b>Book your free Health Check</b><br>30 minutes · video call<br><br><a class="btn p" href="https://calendly.com/hello-cravemarketingagency/30min" target="_blank" rel="noopener" style="color:#fff8ef">Pick a time</a>'; } }, 12000);
+  };
+  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { ob.disconnect(); load(); } }, {rootMargin: "800px"}).observe(document.getElementById("cal"));
+}
+</script>
 </body>
 </html>

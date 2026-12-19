@@ -1,10 +1,11 @@
 // Talks to Supabase. The key here is the public one; the database itself decides who can see what.
 {
 const URL_='https://noqtoyvauipknlyfejom.supabase.co',KEY='sb_publishable_TJwKNsq1HtbyoiCl_1uYJg_uwPh4tfm';
-const sb=supabase.createClient(URL_,KEY,{auth:{storageKey:'crave-app',detectSessionInUrl:false}});
+const sb=supabase.createClient(URL_,KEY,{auth:{storageKey:'crave-app',detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}});
 const ok=({data,error})=>{if(error)throw new Error(error.message);return data};
 window.api={
 user:async()=>(await sb.auth.getSession()).data.session?.user?.id||null,
+email:async()=>(await sb.auth.getSession()).data.session?.user?.email||'',
 login:async(email,password)=>{ok(await sb.auth.signInWithPassword({email,password}))},
 logout:()=>sb.auth.signOut({scope:'local'}),
 check:async code=>ok(await sb.rpc('check_invite',{code})),

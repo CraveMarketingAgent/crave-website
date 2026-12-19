@@ -87,7 +87,11 @@ main{flex:1;padding:clamp(28px,6vw,64px) max(5vw,18px)}
 footer{background:var(--blk);color:#a89f93;padding:20px max(5vw,18px);font-size:14px}
 footer .wrap{max-width:1180px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.embed body{background:transparent;min-height:0}
+html.embed .nav,html.embed footer{display:none}
+html.embed main{padding:0}
 </style>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -199,8 +203,10 @@ footer .wrap{max-width:1180px;display:flex;justify-content:space-between;gap:12p
     ads:{n:'Ads aimed at likes, not inquiries', d:'Boosting posts grows reach, but it rarely puts event inquiries in your inbox.', f:'Run one ad with a message or form objective that offers a clear event package.'}
   };
   const $ = id => document.getElementById(id);
+  const EMBED = document.documentElement.classList.contains('embed');
+  if (EMBED) document.querySelectorAll('.cta a[href*="calendly"]').forEach(a => { a.href = '/#contact'; a.target = '_top'; a.removeAttribute('rel'); });
   let i = 0, ans = {};
-  const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo({top:0}); };
+  const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); if (EMBED) { try { window.frameElement.scrollIntoView({behavior:'smooth',block:'start'}); } catch (e) {} } else window.scrollTo({top:0}); };
   const render = () => {
     const q = Q[i];
     $('prog').style.width = (i / 6 * 100) + '%';

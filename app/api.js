@@ -14,6 +14,7 @@ load:async()=>{const [a,venues,members,posts,events,rules,drive,requests,fb,pd,p
 reset:async b=>{const r=await fetch(URL_+'/functions/v1/reset',{method:'POST',headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'try again');return j.email},
 fbStart:async()=>{const t=(await sb.auth.getSession()).data.session?.access_token;const r=await fetch(URL_+'/functions/v1/fb-connect',{method:'POST',headers:{'content-type':'application/json',apikey:KEY,authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'try again');return j.url},
 rpc:async(n,a)=>ok(await sb.rpc(n,a)),
+thumb:async(path,blob)=>{const {error}=await sb.storage.from('posts').upload(path,blob,{contentType:'image/jpeg',cacheControl:'604800'});if(error&&!/exists|duplicate/i.test(error.message))throw new Error(error.message)},
 upload:async(venue,file,ask)=>{const path=venue+'/'+(ask?'ask/':'')+crypto.randomUUID()+'.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/mp4':'mp4','video/quicktime':'mov'}[file.type]);ok(await sb.storage.from('posts').upload(path,file,{contentType:file.type,cacheControl:'604800'}));return path},
 urls:async paths=>Object.fromEntries(ok(await sb.storage.from('posts').createSignedUrls(paths,21600)).filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]))};
 }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan your event | Sample for Yvette's Events Place</title>
-<meta name="description" content="A sample inquiry form for Yvette's Events Place.">
+<title>Talk to Yna | Sample for Yvette's Events Place</title>
+<meta name="description" content="A sample of Yna, the AI assistant for Yvette's Events Place.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,8 +43,8 @@ input,select{font:inherit;font-weight:400;width:100%;min-height:50px;padding:10p
 <body>
 <header class="nav"><a href="/ph/"><img src="/mark.png" alt="">Crave</a></header>
 <main>
-<h1>Plan your event</h1>
-<p class="lead" id="ld">Tell us what you have in mind at Yvette's Events Place. The team will call you back with the details.</p>
+<h1>Talk to Yna</h1>
+<p class="lead" id="ld">Ask about events at Yvette's Events Place. Tagalog or English, okay lang.</p>
 <form id="f" novalidate>
 <label>What is it for?<select id="f_topic" required><option value="">Choose one</option><option>Gazebo celebration, up to 20 guests</option><option>Garden wedding</option><option>Birthday or debut</option><option>Company event</option><option>Reunion or other event</option></select></label>
 <div class="two"><label>Date<input id="f_wanted" maxlength="60" placeholder="Jan 15"></label><label>Guests<input id="f_guests" maxlength="30" inputmode="numeric" placeholder="100"></label></div>
@@ -52,15 +52,18 @@ input,select{font:inherit;font-weight:400;width:100%;min-height:50px;padding:10p
 <label>Mobile number<input id="f_mobile" type="tel" autocomplete="tel" maxlength="20" required placeholder="09xx xxx xxxx"></label>
 <label class="ck"><input type="checkbox" id="f_ok"><span>Okay lang na i-save ang details ko at tawagan ako ng Yvette's. See the <a href="/privacy/">privacy page</a>.</span></label>
 <div id="er" role="alert"></div>
-<button class="go2" id="sv">Send my inquiry</button>
+<button class="go2" id="sv">Next</button>
 </form>
 <div id="call" hidden>
-<p id="st" role="status"></p><p class="note">Closed on Mondays.</p>
-<span hidden id="tip"></span><button hidden id="go" type="button"></button><span hidden id="lb"></span><span hidden id="tm"></span>
+<p id="tip" hidden>If the mic doesn't work here, tap the menu (three dots) and choose <b>Open in browser</b>.</p>
+<button id="go" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="lb">Tap to talk</span></button>
+<div><p id="st" role="status"></p><p id="tm"></p></div>
+<p class="note">Yna is an AI. Calls are recorded and usually take about 2 minutes. Or skip the call, and Yvette's team will call you.</p>
 </div>
-<p class="note"><b>This is a sample.</b> The Yvette's team confirms all prices and dates.</p>
+<p class="note"><b>This is a sample.</b> Yvette's team confirms all prices and dates.</p>
 </main>
-<script>window.TALK={agent:'yvettes',name:'',id:'',who:"the Yvette\'s team"}</script>
+<script src="/talk/talk.js"></script>
+<script>window.TALK={agent:'yvettes',name:'Yna',id:'agent_1601mar4xb5befdtry58ay4vxw0p',who:"Yvette\'s team"}</script>
 <script src="/talk/page.js"></script>
 </body>
 </html>

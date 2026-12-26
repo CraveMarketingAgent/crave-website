@@ -35,7 +35,7 @@ go.onclick=async function(){
  var D=L.D,first=D.name.split(/\s+/)[0].replace(/[^\p{L}'.-]/gu,'').slice(0,30);
  try{
   var s2=await CraveTalk.start({agentId:T.id,connectionType:'webrtc',
-   dynamicVariables:{hi:first?'Hello po, '+first+'!':'Hello po!',details:['Name: '+D.name,'Mobile: '+D.mobile,(T.agent==='mia'?'Wants: ':'Business: ')+D.topic,D.wanted&&'Date: '+D.wanted,D.guests&&'Guests: '+D.guests].filter(Boolean).join('\n')},
+   dynamicVariables:{hi:first?'Hello po, '+first+'!':'Hello po!',details:['Name: '+D.name,'Mobile: '+D.mobile,(T.agent==='cara'?'Business: ':'Wants: ')+D.topic,D.wanted&&'Date: '+D.wanted,D.guests&&'Guests: '+D.guests].filter(Boolean).join('\n')},
    onMessage:function(m){if(m&&m.message)log.push((m.source==='user'?D.name:T.name)+': '+m.message)},
    onModeChange:function(m){if(!document.body.classList.contains('live'))return;var sp=m.mode==='speaking';document.body.classList.toggle('speak',sp);st.textContent=sp?T.name+' is talking...':'Your turn. '+T.name+' is listening.'},
    onDisconnect:function(d){if(failed)return;var s=t?(Date.now()-t)/1000:0,cut=s>=MAX-2||(d&&d.reason==='error'&&s>5);if(s<4&&!log.length){failed=true;return idle(NA)}

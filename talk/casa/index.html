@@ -30,6 +30,12 @@ body.speak #go{animation:p 1.1s ease-in-out infinite}
 .note{font-size:15px;color:var(--soft)}
 #tip{border:2px solid var(--or);background:#fff;border-radius:16px;padding:14px 16px;font-size:16px}
 :focus-visible{outline:3px solid #A23F08;outline-offset:4px}
+form{width:100%;display:grid;gap:14px;text-align:left}label{font-weight:600;display:grid;gap:6px}
+input,select{font:inherit;font-weight:400;width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--k)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px}.ck input{width:24px;min-height:24px;height:24px;flex:none;margin:0;accent-color:var(--or)}
+.go2{min-height:54px;border:0;border-radius:999px;background:var(--or);color:var(--k);font:800 18px Poppins,sans-serif;cursor:pointer}.go2:disabled{opacity:.65}
+#er{color:#A3230F;font-weight:600;font-size:15px}#er:empty{display:none}#call{display:grid;gap:22px;justify-items:center}#call>*{min-width:0}
+.tx{background:none;border:0;font:600 16px Inter,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer;color:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -38,42 +44,26 @@ body.speak #go{animation:p 1.1s ease-in-out infinite}
 <header class="nav"><a href="/ph/"><img src="/mark.png" alt="">Crave</a></header>
 <main>
 <h1>Talk to Mia</h1>
-<p class="lead">Ask about events, rooms and the pool at Casa Napundan. Tagalog or English, okay lang.</p>
+<p class="lead" id="ld">Ask about events, rooms and the pool at Casa Napundan. Tagalog or English, okay lang.</p>
+<form id="f" novalidate>
+<label>What is it for?<select id="f_topic" required><option value="">Choose one</option><option>Wedding</option><option>Birthday</option><option>Company event</option><option>Reunion or other event</option><option>Room</option><option>Pool</option><option>Photoshoot</option></select></label>
+<div class="two"><label>Date<input id="f_wanted" maxlength="60" placeholder="Jan 15"></label><label>Guests<input id="f_guests" maxlength="30" inputmode="numeric" placeholder="100"></label></div>
+<label>Your name<input id="f_name" autocomplete="name" maxlength="80" required></label>
+<label>Mobile number<input id="f_mobile" type="tel" autocomplete="tel" maxlength="20" required placeholder="09xx xxx xxxx"></label>
+<label class="ck"><input type="checkbox" id="f_ok"><span>Okay lang na i-save ang details ko at tawagan ako ng Casa team. See the <a href="/privacy/">privacy page</a>.</span></label>
+<div id="er" role="alert"></div>
+<button class="go2" id="sv">Next</button>
+</form>
+<div id="call" hidden>
 <p id="tip" hidden>If the mic doesn't work here, tap the menu (three dots) and choose <b>Open in browser</b>.</p>
 <button id="go" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="lb">Tap to talk</span></button>
-<div><p id="st" role="status">Free. No load needed, just internet.</p><p id="tm"></p></div>
+<div><p id="st" role="status"></p><p id="tm"></p></div>
+<p class="note">Mia is an AI. Calls are recorded and usually take about 2 minutes. Or skip the call, and the Casa team will call you.</p>
+</div>
 <p class="note"><b>This is a sample.</b> The Casa team confirms all prices and dates.</p>
-<p class="note">Mia is an AI. Calls are recorded and can last up to 5 minutes. By tapping, you agree to this and to our <a href="/privacy/">privacy page</a>.</p>
 </main>
 <script src="/talk/talk.js"></script>
-<script>
-(function(){
-var NA='Mia is not available right now. You can call Casa at 0961 014 6688.';
-var AGENT='agent_7401manme030ejwt31tjwf6pqzdf',$=function(i){return document.getElementById(i)},go=$('go'),lb=$('lb'),st=$('st'),tm=$('tm'),c=null,busy=false,t=0,iv=0,failed=false,MAX=300,log=[],note='';
-if(/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent))$('tip').hidden=false;
-function idle(m){clearInterval(iv);c=null;busy=false;go.disabled=false;document.body.className='';lb.textContent='Tap to talk';st.textContent=m;tm.textContent=''}
-function tick(){var s=Math.floor((Date.now()-t)/1000);tm.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)+(MAX-s<=45?' (about '+Math.max(0,MAX-s)+' seconds left)':'')}
-go.onclick=async function(){
- if(busy)return;
- if(c){go.disabled=true;st.textContent='Ending the call...';try{await c.endSession()}catch(e){idle('Call ended. Thank you po!')}return}
- busy=true;failed=false;t=0;log=[];go.disabled=true;st.textContent='Please allow the microphone...';
- try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NoMic'};
-  var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(x){x.stop()})}
- catch(e){$('tip').hidden=false;return idle(e.name==='NotFoundError'?'No microphone found on this device.':'We need your microphone. Please allow it, then tap again.')}
- st.textContent='Connecting to Mia...';
- try{
-  var s2=await CraveTalk.start({agentId:AGENT,connectionType:'webrtc',
-   onModeChange:function(m){if(!document.body.classList.contains('live'))return;var sp=m.mode==='speaking';document.body.classList.toggle('speak',sp);st.textContent=sp?'Mia is talking...':'Your turn. Mia is listening.'},
-   onMessage:function(m){if(m&&m.message)log.push((m.source==='user'?'Caller: ':'You: ')+m.message)},
-   onDisconnect:function(d){if(failed)return;var s=t?(Date.now()-t)/1000:0,cut=s>MAX-4||(d&&d.reason==='error'&&s>5);if(s<4&&!log.length){failed=true;return idle(NA)}
-    note=cut?log.join('\n').slice(-3000):'';idle(cut?'Time is up po. Tap to continue where you left off.':'Call ended. Thank you po!');if(cut)lb.textContent='Continue call'},
-   onError:function(m){console.log('talk error',m)}});
-  if(failed)return;c=s2;if(note)try{s2.sendContextualUpdate('Notes from the earlier call with this same person, which was cut off:\n'+note);note=''}catch(e){}
-  busy=false;go.disabled=false;document.body.className='live';lb.textContent='End call';st.textContent='Connected. Say hello!';t=Date.now();tick();iv=setInterval(tick,500);
- }catch(e){failed=true;console.log('talk failed',e&&(e.message||e));idle(NA)}
-};
-addEventListener('pagehide',function(){if(c)try{c.endSession()}catch(e){}});
-})();
-</script>
+<script>window.TALK={agent:'mia',name:'Mia',id:'agent_7401manme030ejwt31tjwf6pqzdf',who:'the Casa team'}</script>
+<script src="/talk/page.js"></script>
 </body>
 </html>

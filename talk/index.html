@@ -42,19 +42,20 @@ body.speak #go{animation:p 1.1s ease-in-out infinite}
 <p id="tip" hidden>If the mic doesn't work here, tap the menu (three dots) and choose <b>Open in browser</b>.</p>
 <button id="go" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="lb">Tap to talk</span></button>
 <div><p id="st" role="status">Free. No load needed, just internet.</p><p id="tm"></p></div>
-<p class="note">Cara is an AI. Calls are recorded and can last up to 3 minutes. By tapping, you agree to this and to our <a href="/privacy/">privacy page</a>.</p>
+<p class="note">Cara is an AI. Calls are recorded and can last up to 5 minutes. By tapping, you agree to this and to our <a href="/privacy/">privacy page</a>.</p>
 </main>
 <script src="talk.js"></script>
 <script>
 (function(){
-var AGENT='agent_6801manhjn2xfqzvekge3799v8gg',$=function(i){return document.getElementById(i)},go=$('go'),lb=$('lb'),st=$('st'),tm=$('tm'),c=null,busy=false,t=0,iv=0,failed=false;
+var NA='Cara is not available right now. Please message us on Facebook instead.';
+var AGENT='agent_6801manhjn2xfqzvekge3799v8gg',$=function(i){return document.getElementById(i)},go=$('go'),lb=$('lb'),st=$('st'),tm=$('tm'),c=null,busy=false,t=0,iv=0,failed=false,MAX=300,log=[],note='';
 if(/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent))$('tip').hidden=false;
 function idle(m){clearInterval(iv);c=null;busy=false;go.disabled=false;document.body.className='';lb.textContent='Tap to talk';st.textContent=m;tm.textContent=''}
-function tick(){var s=Math.floor((Date.now()-t)/1000);tm.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function tick(){var s=Math.floor((Date.now()-t)/1000);tm.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)+(MAX-s<=45?' (about '+Math.max(0,MAX-s)+' seconds left)':'')}
 go.onclick=async function(){
  if(busy)return;
  if(c){go.disabled=true;st.textContent='Ending the call...';try{await c.endSession()}catch(e){idle('Call ended. Thank you po!')}return}
- busy=true;failed=false;go.disabled=true;st.textContent='Please allow the microphone...';
+ busy=true;failed=false;t=0;log=[];go.disabled=true;st.textContent='Please allow the microphone...';
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NoMic'};
   var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(x){x.stop()})}
  catch(e){$('tip').hidden=false;return idle(e.name==='NotFoundError'?'No microphone found on this device.':'We need your microphone. Please allow it, then tap again.')}
@@ -62,10 +63,13 @@ go.onclick=async function(){
  try{
   var s2=await CraveTalk.start({agentId:AGENT,connectionType:'webrtc',
    onModeChange:function(m){if(!document.body.classList.contains('live'))return;var sp=m.mode==='speaking';document.body.classList.toggle('speak',sp);st.textContent=sp?'Cara is talking...':'Your turn. Cara is listening.'},
-   onDisconnect:function(d){if(!failed)idle(d&&d.reason==='error'?'The call was cut off. Please tap to try again.':'Call ended. Thank you po!')},
+   onMessage:function(m){if(m&&m.message)log.push((m.source==='user'?'Caller: ':'You: ')+m.message)},
+   onDisconnect:function(d){if(failed)return;var s=t?(Date.now()-t)/1000:0,cut=s>MAX-4||(d&&d.reason==='error'&&s>5);if(s<4&&!log.length){failed=true;return idle(NA)}
+    note=cut?log.join('\n').slice(-3000):'';idle(cut?'Time is up po. Tap to continue where you left off.':'Call ended. Thank you po!');if(cut)lb.textContent='Continue call'},
    onError:function(m){console.log('talk error',m)}});
-  c=s2;busy=false;go.disabled=false;document.body.className='live';lb.textContent='End call';st.textContent='Connected. Say hello!';t=Date.now();tick();iv=setInterval(tick,500);
- }catch(e){failed=true;console.log('talk failed',e&&(e.message||e));idle('Cara is not available right now. Please try again later.')}
+  if(failed)return;c=s2;if(note)try{s2.sendContextualUpdate('Notes from the earlier call with this same person, which was cut off:\n'+note);note=''}catch(e){}
+  busy=false;go.disabled=false;document.body.className='live';lb.textContent='End call';st.textContent='Connected. Say hello!';t=Date.now();tick();iv=setInterval(tick,500);
+ }catch(e){failed=true;console.log('talk failed',e&&(e.message||e));idle(NA)}
 };
 addEventListener('pagehide',function(){if(c)try{c.endSession()}catch(e){}});
 })();

@@ -2,22 +2,22 @@
 (function(){
 var T=window.TALK,API='https://noqtoyvauipknlyfejom.supabase.co/functions/v1/lead',WRAP=120,MAX=235;
 var $=function(i){return document.getElementById(i)},go=$('go'),lb=$('lb'),st=$('st'),tm=$('tm'),val=function(i){return $(i)?$(i).value.trim():''};
-var c=null,busy=false,t=0,iv=0,failed=false,log=[],note='',L=null,told=false,all='',secs=0,conv='';
+var label=$('sv').textContent,c=null,busy=false,t=0,iv=0,failed=false,log=[],note='',L=null,told=false,all='',secs=0,conv='';
 var Who=T.who.replace(/^the /,'The ');
 var Saved='Saved na po. ',NA=Saved+T.name+' is not available right now, but '+T.who+' will call you.';
-if(/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent))$('tip').hidden=false;
+if(T.id&&/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent))$('tip').hidden=false;
 function post(b,k){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),keepalive:!!k}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw{message:j.error};return j})})}
 $('f').onsubmit=async function(e){e.preventDefault();var er=$('er'),bad=function(m,i){er.textContent=m;$(i).focus()};er.textContent='';
  var m=val('f_mobile').replace(/\D/g,'').replace(/^639/,'09');
- if(!val('f_topic'))return bad(T.agent==='mia'?'Choose what it is for.':'Tell us your business.','f_topic');
+ if(!val('f_topic'))return bad(T.agent!=='cara'?'Choose what it is for.':'Tell us your business.','f_topic');
  if(!val('f_name'))return bad('Enter your name.','f_name');
  if(!/^09\d{9}$/.test(m))return bad('Check the mobile number. It should have 11 digits, like 0917 123 4567.','f_mobile');
  if(!$('f_ok').checked)return bad('Please tick the box so we can save your details and call you.','f_ok');
  var D={act:'start',agent:T.agent,name:val('f_name'),mobile:m,topic:val('f_topic'),wanted:val('f_wanted'),guests:val('f_guests'),ok:true};
  $('sv').disabled=true;$('sv').textContent='Saving...';
- try{L=await post(D);L.D=D;$('f').hidden=true;$('ld').hidden=true;$('call').hidden=false;st.textContent=Saved+'Want to ask '+T.name+' now?';go.focus()}
+ try{L=await post(D);L.D=D;$('f').hidden=true;$('ld').hidden=true;$('call').hidden=false;if(!T.id){st.textContent=Saved+Who+' will call you.';return}st.textContent=Saved+'Want to ask '+T.name+' now?';go.focus()}
  catch(x){er.textContent=x&&x.message==='busy'?'Too many people right now. Please try again in a while.':"We couldn't save it. Check your internet and try again."}
- $('sv').disabled=false;$('sv').textContent='Next'};
+ $('sv').disabled=false;$('sv').textContent=label};
 function idle(m){clearInterval(iv);c=null;busy=false;go.disabled=false;document.body.className='';lb.textContent='Tap to talk';st.textContent=m;tm.textContent=''}
 function hang(){if(c)try{var p=c.endSession();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function save(k){if(!L||!log.length)return;var s=t?Math.round((Date.now()-t)/1000):0;post({act:'talk',id:L.id,key:L.key,talk:(all?all+'\n--- called again ---\n':'')+log.join('\n'),secs:secs+s,conv:conv},k).catch(function(){})}
@@ -43,6 +43,7 @@ go.onclick=async function(){
     idle(cut?'The call ended. Tap to continue, or '+T.who+' will call you.':'Thank you po! '+Who+' will call you.');lb.textContent=cut?'Continue call':'Talk again'},
    onError:function(m){console.log('talk error',m)}});
   if(failed)return;c=s2;try{conv=s2.getId()||''}catch(e){}
+  if(conv)post({act:'talk',id:L.id,key:L.key,talk:all,secs:secs,conv:conv}).catch(function(){});
   if(note)try{s2.sendContextualUpdate('Notes from the earlier call with this same person, which was cut off:\n'+note);note=''}catch(e){}
   busy=false;go.disabled=false;document.body.className='live';lb.textContent='End call';st.textContent='Connected. Say hello!';t=Date.now();tick();iv=setInterval(tick,500);
  }catch(e){failed=true;console.log('talk failed',e&&(e.message||e));idle(NA)}
